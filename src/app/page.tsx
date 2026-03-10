@@ -23,12 +23,20 @@ export default function AppMesaCTM() {
   const [darkMode, setDarkMode] = useState(false); // NOVO ESTADO
   
   const [history, setHistory] = useState<any[]>([]);
-  const [presets, setPresets] = useState<any[]>([]);
+  
   const [selectedPreset, setSelectedPreset] = useState<any | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [novoNome, setNovoNome] = useState('');
   const [manualPitch, setManualPitch] = useState('');
   const [manualRoll, setManualRoll] = useState('');
+
+  const [presets, setPresets] = useState<any[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('@ctm:presets_v2');
+      return saved ? JSON.parse(saved) : [];
+    }
+    return [];
+  });
 
   // Carregar preferência de tema do usuário
   useEffect(() => {
@@ -65,12 +73,23 @@ export default function AppMesaCTM() {
     setIsSaving(false); setNovoNome(''); setManualPitch(''); setManualRoll('');
   };
 
+  useEffect(() => {
+    localStorage.setItem('@ctm:presets_v2', JSON.stringify(presets));
+  }, [presets]);
+
+  // 3. Atualize a sua função de deleção para garantir a integridade
   const deletarPreset = (index: number) => {
+    const presetParaDeletar = presets[index];
+    
     const novaLista = presets.filter((_, i) => i !== index);
     setPresets(novaLista);
-    if (selectedPreset === presets[index]) setSelectedPreset(null);
+    
+    // Limpa a seleção se o preset ativo for o que foi removido
+    if (selectedPreset && selectedPreset.nome === presetParaDeletar.nome) {
+      setSelectedPreset(null);
+    }
   };
-
+  
   const velocidade = useMemo(() => {
     if (history.length < 2) return { pitch: "0.00", roll: "0.00" };
     const dt = 0.1; 
