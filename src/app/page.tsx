@@ -1,65 +1,112 @@
-import Image from "next/image";
+'use client';
+import { useState, useEffect, useMemo } from 'react';
+import { useMesa } from '@/hooks/useMesa';
+import { motion, AnimatePresence } from 'framer-motion';
 
-export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+import { Visualizacao3D } from '@/components/Dashboard/Visualizacao3D';
+import { DataCard } from '@/components/Dashboard/DataCard';
+import { GraficoHistorico } from '@/components/Charts/GraficoHistorico';
+import { ModalConexao } from '@/components/Bluetooth/ModalConexao';
+import { ListaPresets } from '@/components/Presets/ListaPresets';
+import { ModalNovoPreset } from '@/components/Presets/ModalNovoPreset';
+import { Header } from '@/components/Navigation/Header';
+import { TabBar } from '@/components/Navigation/TabBar';
+
+const CTM_VERDE = '#114D3D';
+const CTM_LARANJA = '#E18826';
+
+export default function AppMesaCTM() {
+  const { data, connected, conectar, desconectar, devices, isScanning, buscarDispositivos } = useMesa();
+  const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState('realtime');
+  const [history, setHistory] = useState<any[]>([]);
+  const [presets, setPresets] = useState<any[]>([]);
+  const [selectedPreset, setSelectedPreset] = useState<any | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [novoNome, setNovoNome] = useState('');
+  const [manualPitch, setManualPitch] = useState('');
+  const [manualRoll, setManualRoll] = useState('');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('@ctm:presets_v2');
+    if (saved) setPresets(JSON.parse(saved));
+    const timer = setTimeout(() => setLoading(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('@ctm:presets_v2', JSON.stringify(presets));
+  }, [presets]);
+
+  const pitchNoAlvo = selectedPreset ? Math.abs(data.pitch - selectedPreset.pitch) <= 0.5 : false;
+  const rollNoAlvo = selectedPreset ? Math.abs(data.roll - selectedPreset.roll) <= 0.5 : false;
+
+  useEffect(() => {
+    if (connected) {
+      const time = new Date().toLocaleTimeString().slice(-5);
+      setHistory(prev => [...prev, { time, pitch: data.pitch, roll: data.roll }].slice(-30));
+    }
+  }, [data, connected]);
+
+  const handleSalvarPreset = () => {
+    if (!novoNome) return;
+    const p = manualPitch !== '' ? parseFloat(manualPitch) : data.pitch;
+    const r = manualRoll !== '' ? parseFloat(manualRoll) : data.roll;
+    setPresets([...presets, { nome: novoNome, pitch: p, roll: r }]);
+    setIsSaving(false); setNovoNome(''); setManualPitch(''); setManualRoll('');
+  };
+
+  const deletarPreset = (index: number) => {
+    const novaLista = presets.filter((_, i) => i !== index);
+    setPresets(novaLista);
+    if (selectedPreset === presets[index]) setSelectedPreset(null);
+  };
+
+  const velocidade = useMemo(() => {
+    if (history.length < 2) return { pitch: "0.00", roll: "0.00" };
+    const dt = 0.1; 
+    const vP = Math.abs(history[history.length-1].pitch - history[history.length-2].pitch) / dt;
+    const vR = Math.abs(history[history.length-1].roll - history[history.length-2].roll) / dt;
+    return { pitch: vP < 0.1 ? "0.00" : vP.toFixed(2), roll: vR < 0.1 ? "0.00" : vR.toFixed(2) };
+  }, [history]);
+
+  if (loading) return (
+    <div className="min-h-screen bg-white flex flex-col items-center justify-center p-10">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center">
+        <img src="/assets/icon.png" alt="Logo" className="w-40 h-40 object-contain mb-8" />
+        <div className="w-6 h-6 border-2 border-slate-100 rounded-full animate-spin" style={{ borderTopColor: CTM_VERDE }}></div>
+      </motion.div>
     </div>
+  );
+
+  return (
+    <main className="min-h-screen bg-[#FDFDFD] text-slate-800 flex flex-col overflow-hidden">
+      <div className="pt-[env(safe-area-inset-top)] bg-white" />
+      <Header connected={connected} handleBluetooth={() => connected ? desconectar() : buscarDispositivos()} CTM_VERDE={CTM_VERDE} />
+
+      <div className="flex-1 p-4 overflow-y-auto pb-32">
+        <AnimatePresence mode="wait">
+          {activeTab === 'realtime' ? (
+            <motion.div key="dash" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} className="space-y-4">
+              <Visualizacao3D data={data} pitchNoAlvo={pitchNoAlvo} rollNoAlvo={rollNoAlvo} selectedPreset={selectedPreset} CTM_VERDE={CTM_VERDE} CTM_LARANJA={CTM_LARANJA} />
+              <div className="grid grid-cols-2 gap-4">
+                <DataCard label="Longitudinal (P)" value={data.pitch} isMatched={pitchNoAlvo} target={selectedPreset?.pitch} color={CTM_VERDE} />
+                <DataCard label="Lateral (R)" value={data.roll} isMatched={rollNoAlvo} target={selectedPreset?.roll} color={CTM_LARANJA} />
+              </div>
+              <ListaPresets presets={presets} selectedPreset={selectedPreset} setSelectedPreset={setSelectedPreset} deletarPreset={deletarPreset} setIsSaving={setIsSaving} CTM_VERDE={CTM_VERDE} />
+            </motion.div>
+          ) : (
+            <GraficoHistorico history={history} velocidade={velocidade} CTM_VERDE={CTM_VERDE} CTM_LARANJA={CTM_LARANJA} />
+          )}
+        </AnimatePresence>
+      </div>
+
+      <TabBar activeTab={activeTab} setActiveTab={setActiveTab} selectedPreset={selectedPreset} setSelectedPreset={setSelectedPreset} CTM_VERDE={CTM_VERDE} />
+      
+      <AnimatePresence>
+        {isScanning && <ModalConexao isScanning={isScanning} devices={devices} conectar={conectar} desconectar={desconectar} />}
+        {isSaving && <ModalNovoPreset novoNome={novoNome} setNovoNome={setNovoNome} manualPitch={manualPitch} setManualPitch={setManualPitch} manualRoll={manualRoll} setManualRoll={setManualRoll} data={data} handleSalvarPreset={handleSalvarPreset} setIsSaving={setIsSaving} CTM_VERDE={CTM_VERDE} />}
+      </AnimatePresence>
+    </main>
   );
 }
