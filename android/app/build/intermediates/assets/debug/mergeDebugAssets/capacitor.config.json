@@ -1,0 +1,8 @@
+{
+	"appId": "com.seuprojeto.mesa",
+	"appName": "Monitor Graviométrico",
+	"webDir": "out",
+	"server": {
+		"androidScheme": "https"
+	}
+}

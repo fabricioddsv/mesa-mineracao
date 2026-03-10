@@ -1,0 +1,189 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.seuprojeto.mesa"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="36" />
+10
+11    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+11-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:3:5-73
+11-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:3:22-70
+12    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+12-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:4:5-76
+12-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:4:22-73
+13    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+13-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:5:5-79
+13-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:5:22-76
+14    <uses-permission
+14-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:7:5-95
+15        android:name="android.permission.BLUETOOTH"
+15-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:7:22-65
+16        android:maxSdkVersion="30" />
+16-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:7:66-92
+17    <uses-permission
+17-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:8:5-101
+18        android:name="android.permission.BLUETOOTH_ADMIN"
+18-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:8:22-71
+19        android:maxSdkVersion="30" />
+19-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:8:72-98
+20
+21    <!-- Permissions -->
+22
+23    <uses-permission android:name="android.permission.INTERNET" />
+23-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:41:5-67
+23-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:41:22-64
+24    <!-- Bluetooth -->
+25    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+25-->[:capacitor-community-bluetooth-le] /home/fabriciodds/ct-mineral/mesa-mineracao/node_modules/@capacitor-community/bluetooth-le/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:5-81
+25-->[:capacitor-community-bluetooth-le] /home/fabriciodds/ct-mineral/mesa-mineracao/node_modules/@capacitor-community/bluetooth-le/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:8:22-78
+26
+27    <uses-feature
+27-->[:capacitor-community-bluetooth-le] /home/fabriciodds/ct-mineral/mesa-mineracao/node_modules/@capacitor-community/bluetooth-le/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:23:5-25:36
+28        android:name="android.hardware.bluetooth_le"
+28-->[:capacitor-community-bluetooth-le] /home/fabriciodds/ct-mineral/mesa-mineracao/node_modules/@capacitor-community/bluetooth-le/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:24:9-53
+29        android:required="false" />
+29-->[:capacitor-community-bluetooth-le] /home/fabriciodds/ct-mineral/mesa-mineracao/node_modules/@capacitor-community/bluetooth-le/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:25:9-33
+30
+31    <permission
+31-->[androidx.core:core:1.17.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:22:5-24:47
+32        android:name="com.seuprojeto.mesa.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+32-->[androidx.core:core:1.17.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:23:9-81
+33        android:protectionLevel="signature" />
+33-->[androidx.core:core:1.17.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:24:9-44
+34
+35    <uses-permission android:name="com.seuprojeto.mesa.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+35-->[androidx.core:core:1.17.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:26:5-97
+35-->[androidx.core:core:1.17.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:26:22-94
+36
+37    <application
+37-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:10:5-37:19
+38        android:allowBackup="true"
+38-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:11:9-35
+39        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+39-->[androidx.core:core:1.17.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/11094a199bb7945826b161d8a9c17beb/transformed/core-1.17.0/AndroidManifest.xml:28:18-86
+40        android:debuggable="true"
+41        android:extractNativeLibs="false"
+42        android:icon="@mipmap/ic_launcher"
+42-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:12:9-43
+43        android:label="@string/app_name"
+43-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:13:9-41
+44        android:roundIcon="@mipmap/ic_launcher_round"
+44-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:14:9-54
+45        android:supportsRtl="true"
+45-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:15:9-35
+46        android:testOnly="true"
+47        android:theme="@style/AppTheme" >
+47-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:16:9-40
+48        <activity
+48-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:17:9-28:20
+49            android:name="com.seuprojeto.mesa.MainActivity"
+49-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:19:13-41
+50            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+50-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:18:13-148
+51            android:exported="true"
+51-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:23:13-36
+52            android:label="@string/title_activity_main"
+52-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:20:13-56
+53            android:launchMode="singleTask"
+53-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:22:13-44
+54            android:theme="@style/AppTheme.NoActionBarLaunch" >
+54-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:21:13-62
+55            <intent-filter>
+55-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:24:13-27:29
+56                <action android:name="android.intent.action.MAIN" />
+56-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:25:17-69
+56-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:25:25-66
+57
+58                <category android:name="android.intent.category.LAUNCHER" />
+58-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:26:17-77
+58-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:26:27-74
+59            </intent-filter>
+60        </activity>
+61
+62        <provider
+63            android:name="androidx.core.content.FileProvider"
+63-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:31:13-62
+64            android:authorities="com.seuprojeto.mesa.fileprovider"
+64-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:32:13-64
+65            android:exported="false"
+65-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:33:13-37
+66            android:grantUriPermissions="true" >
+66-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:34:13-47
+67            <meta-data
+67-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:35:13-112
+68                android:name="android.support.FILE_PROVIDER_PATHS"
+68-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:35:24-74
+69                android:resource="@xml/file_paths" />
+69-->/home/fabriciodds/ct-mineral/mesa-mineracao/android/app/src/main/AndroidManifest.xml:35:75-109
+70        </provider>
+71        <provider
+71-->[androidx.emoji2:emoji2:1.3.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+72            android:name="androidx.startup.InitializationProvider"
+72-->[androidx.emoji2:emoji2:1.3.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+73            android:authorities="com.seuprojeto.mesa.androidx-startup"
+73-->[androidx.emoji2:emoji2:1.3.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+74            android:exported="false" >
+74-->[androidx.emoji2:emoji2:1.3.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+75            <meta-data
+75-->[androidx.emoji2:emoji2:1.3.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+76                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+76-->[androidx.emoji2:emoji2:1.3.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+77                android:value="androidx.startup" />
+77-->[androidx.emoji2:emoji2:1.3.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/353d69426d62513a7e19e841051a3a44/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+78            <meta-data
+78-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/fabriciodds/.gradle/caches/8.14.3/transforms/14a3b51da1167f75215e7e32d2231e74/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+79                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+79-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/fabriciodds/.gradle/caches/8.14.3/transforms/14a3b51da1167f75215e7e32d2231e74/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+80                android:value="androidx.startup" />
+80-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/fabriciodds/.gradle/caches/8.14.3/transforms/14a3b51da1167f75215e7e32d2231e74/transformed/lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+81            <meta-data
+81-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+82                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+82-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+83                android:value="androidx.startup" />
+83-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+84        </provider>
+85
+86        <receiver
+86-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+87            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+87-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+88            android:directBootAware="false"
+88-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+89            android:enabled="true"
+89-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+90            android:exported="true"
+90-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+91            android:permission="android.permission.DUMP" >
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+92            <intent-filter>
+92-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+93                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+93-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+93-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+94            </intent-filter>
+95            <intent-filter>
+95-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+96                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+97            </intent-filter>
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+99                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+99-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+100            </intent-filter>
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+102                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+102-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/fabriciodds/.gradle/caches/8.14.3/transforms/f95ab50c54d3211c648684c462933e30/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+103            </intent-filter>
+104        </receiver>
+105    </application>
+106
+107</manifest>
