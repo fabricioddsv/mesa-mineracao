@@ -41,7 +41,7 @@ async def run():
         pitch = 0.0
         while True:
             # Simula a inclinação da mesa variando o Pitch
-            pitch = 12.5 #(pitch + 0.1) if pitch < 15.0 else -15.0
+            pitch = (pitch + 0.1) if pitch < 15.0 else -15.0
             roll = 2.5 # Simula um pequeno desnível lateral
             
             # Formata a string conforme o parser do seu App: "P:10.2|R:5.4"

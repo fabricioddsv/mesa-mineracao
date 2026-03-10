@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Mesa Gravimetrica</string>
-    <string name="title_activity_main">Mesa Gravimetrica</string>
+    <string name="app_name">Mesa Graviometrica</string>
+    <string name="title_activity_main">Mesa Graviometrica</string>
     <string name="package_name">com.seuprojeto.mesa</string>
     <string name="custom_url_scheme">com.seuprojeto.mesa</string>
 </resources>
